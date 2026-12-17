@@ -1,0 +1,516 @@
+---
+import Base from '../layouts/Base.astro';
+import CubeScene from '../components/CubeScene.astro';
+import { SITE, waLink } from '../config';
+
+const price = SITE.priceEGP ? `${SITE.priceEGP.toLocaleString('ar-EG')} جنيه` : null;
+const care = `${SITE.careFromEGP.toLocaleString("ar-EG")} لـ ${SITE.careToEGP.toLocaleString("ar-EG")} جنيه`;
+const year = new Date().getFullYear();
+---
+
+<Base title={`${SITE.name} — ${SITE.tagline}`} description={SITE.description}>
+  <main>
+    <section class="hero" id="hero">
+      <CubeScene />
+      <div class="hero-inner">
+        <div class="scrim" aria-hidden="true"></div>
+        <p class="mark">Pixel.</p>
+        <div class="hero-copy">
+          <h1><span>صفحة واحدة.</span><span>٢٤ ساعة.</span></h1>
+          <p class="sub">
+            عربي من اليمين، بتفتح على الموبايل بسرعة، وبسعر مكتوب قبل ما تدفع.
+          </p>
+          <div class="actions">
+            <a class="btn" href="#offer">شوف العرض</a>
+          </div>
+        </div>
+        <div class="hint" id="hint" aria-hidden="true"><span>انزل</span></div>
+      </div>
+    </section>
+
+    <div class="page">
+      <section class="section" id="offer">
+        <p class="eyebrow">العرض</p>
+        <h2>صفحة واحدة بتقول اللي بتقدمه.</h2>
+        <p class="lead">
+          مش قالب، ومش صفحة فيها كل حاجة. صفحة واحدة، مصممة لشغلك، اللي داخل عليها يلاقي
+          اللي بيعمله إيه، بكام، وإزاي يكلمك، من غير ما يدوّر.
+        </p>
+
+        <ul class="list">
+          <li>صفحة واحدة مصممة من الصفر لشغلك.</li>
+          <li>عربي RTL صح، والموبايل أول حاجة بتتصمم عليها.</li>
+          <li>HTML ثابت: بتفتح قبل ما أي جافاسكريبت تشتغل.</li>
+          <li>دومين واستضافة على Cloudflare، من غير فاتورة استضافة شهرية.</li>
+          <li>تسليم في ٢٤ ساعة من لحظة استلام التفاصيل.</li>
+        </ul>
+
+        <div class="cells">
+          <div class="cell">
+            <h3>السعر</h3>
+            {
+              price ? (
+                <p class="cell-value">{price}</p>
+              ) : (
+                <p class="slot">السعر النهائي يتكتب هنا قبل النشر — لسه محتاج رقم منك.</p>
+              )
+            }
+          </div>
+          <div class="cell">
+            <h3>الدفع</h3>
+            <p class="cell-value">إنستاباي أو فودافون كاش. مفيش كارت.</p>
+          </div>
+          <div class="cell">
+            <h3>بعد التسليم</h3>
+            <p class="cell-value">
+              متابعة شهرية للاستضافة والتعديلات، من {care} في الشهر.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="how">
+        <p class="eyebrow">إزاي بنشتغل</p>
+        <h2>تلات خطوات، ومفيش اجتماعات.</h2>
+        <ol class="steps">
+          <li>
+            <span class="step-n">١</span>
+            <div>
+              <h3>تبعت التفاصيل</h3>
+              <p>اسم الشغل، اللي بتقدمه، رقم للتواصل، وصور لو موجودة.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-n">٢</span>
+            <div>
+              <h3>تدفع، وتستلم في ٢٤ ساعة</h3>
+              <p>الصفحة بتوصلك جاهزة، تشوفها على موبايلك قبل أي حاجة.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-n">٣</span>
+            <div>
+              <h3>تنشر</h3>
+              <p>الدومين بيتوصل في خطوة واحدة، والصفحة بتبقى شغالة على طول.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="section" id="proof">
+        <p class="eyebrow">قبل / بعد</p>
+        <h2>نفس الصفحة، قبل وجنب بعد.</h2>
+        <p class="lead">
+          الحالة الأولى بتتحط هنا: نفس المقاس، نفس الكادر، ومفيش تعليق على صاحب الشغل.
+        </p>
+        <!--
+          Rule for whoever fills this: a business's old page is not ours to publish.
+          Show a case by name only after they say yes; until then the panels stay
+          unlabelled and the page names nobody.
+        -->
+        <div class="proof">
+          <figure class="proof-frame">
+            <span class="proof-label">قبل</span>
+            <div class="proof-empty">مكان صورة الصفحة القديمة</div>
+          </figure>
+          <figure class="proof-frame">
+            <span class="proof-label">بعد</span>
+            <div class="proof-empty">مكان صورة الصفحة الجديدة</div>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section section--contact" id="contact">
+        <h2>تحب يبقى لشغلك صفحة؟</h2>
+        <p class="lead">
+          ابعت كلمة «صفحة» على واتساب. الرد جاهز فيه السعر والوقت، مش «كلمنا وهنرد عليك».
+        </p>
+        {
+          SITE.whatsappE164 ? (
+            <a class="btn" href={waLink(SITE.whatsappE164, 'صفحة')}>
+              ابعت «صفحة» على واتساب
+            </a>
+          ) : (
+            <p class="slot">رقم واتساب بيكسل يتحدد هنا قبل النشر — لسه محتاج رقم منك.</p>
+          )
+        }
+      </section>
+    </div>
+
+    <footer class="footer">
+      <span>Pixel.</span>
+      <span>صفحة واحدة في ٢٤ ساعة · {year}</span>
+    </footer>
+  </main>
+</Base>
+
+<style>
+  /* ---------- hero ---------- */
+  .hero {
+    position: relative;
+    height: 260svh;
+  }
+
+  .hero-inner {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    height: 100svh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 16px;
+    padding: var(--pad);
+    padding-bottom: max(var(--pad), env(safe-area-inset-bottom));
+  }
+
+  .mark {
+    position: relative;
+    z-index: 1;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+  }
+
+  .hero-copy {
+    position: relative;
+    z-index: 1;
+    align-self: end;
+    display: grid;
+    gap: clamp(14px, 3vw, 22px);
+    justify-items: start;
+  }
+
+  /* Keeps the headline readable where it crosses the cube on a phone. */
+  .scrim {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 58%;
+    z-index: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      to top,
+      #000 0%,
+      rgba(0, 0, 0, 0.94) 32%,
+      rgba(0, 0, 0, 0.72) 58%,
+      rgba(0, 0, 0, 0) 100%
+    );
+  }
+
+  h1 {
+    /* sized so the longest line always fits the narrowest phone */
+    font-size: clamp(32px, 9vw, 56px);
+    line-height: 1.06;
+    display: grid;
+  }
+
+  h1 span {
+    white-space: nowrap;
+  }
+
+  .sub {
+    font-size: clamp(15px, 4.2vw, 19px);
+    color: var(--muted);
+    line-height: 1.6;
+    max-width: 30ch;
+  }
+
+  .actions {
+    display: flex;
+    gap: 12px;
+    padding-block: 6px 10px;
+  }
+
+  .actions .btn {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  /* A deliberate control, not a caption: it sits on the cube's lit face on a
+     desktop, so it carries its own backdrop. */
+  .hint {
+    position: relative;
+    z-index: 1;
+    justify-self: center;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 16px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.55);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    font-size: 12px;
+    letter-spacing: 0;
+    color: var(--ink);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .hint::after {
+    content: '↓';
+    font-size: 13px;
+    line-height: 1;
+    animation: nudge 1.9s ease-in-out infinite;
+  }
+
+  @keyframes nudge {
+    0%,
+    100% {
+      transform: translateY(-1px);
+    }
+    50% {
+      transform: translateY(3px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hint::after {
+      animation: none;
+    }
+  }
+
+  .hint.gone {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  /* ---------- page ---------- */
+  .page {
+    position: relative;
+    z-index: 2;
+    background: var(--bg);
+  }
+
+  .section {
+    padding: clamp(64px, 14vw, 128px) var(--pad);
+    max-width: calc(var(--maxw) + 2 * var(--pad));
+    margin-inline: auto;
+    display: grid;
+    gap: clamp(16px, 3vw, 24px);
+  }
+
+  .eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    color: var(--warm);
+  }
+
+  h2 {
+    font-size: clamp(26px, 6.4vw, 44px);
+  }
+
+  h3 {
+    font-size: clamp(16px, 4vw, 18px);
+  }
+
+  .lead {
+    color: var(--muted);
+    font-size: clamp(15px, 4.2vw, 18px);
+    max-width: 46ch;
+  }
+
+  .list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 12px;
+    max-width: 52ch;
+  }
+
+  .list li {
+    position: relative;
+    padding-inline-start: 22px;
+    color: var(--ink);
+  }
+
+  .list li::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0;
+    top: 0.7em;
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background: var(--warm);
+  }
+
+  .cells {
+    display: grid;
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+
+  .cell {
+    background: var(--bg);
+    padding: 18px;
+    display: grid;
+    gap: 8px;
+    align-content: start;
+  }
+
+  .cell h3 {
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .cell-value {
+    font-size: clamp(15px, 4vw, 17px);
+  }
+
+  .steps {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 20px;
+    counter-reset: step;
+  }
+
+  .steps li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 14px;
+    align-items: start;
+    padding-block-start: 16px;
+    border-block-start: 1px solid var(--line);
+  }
+
+  .step-n {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .steps div {
+    display: grid;
+    gap: 4px;
+  }
+
+  .steps p {
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  .proof {
+    display: grid;
+    gap: 16px;
+    margin-top: 8px;
+  }
+
+  .proof-frame {
+    margin: 0;
+    position: relative;
+    aspect-ratio: 4 / 3;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    background: #060606;
+  }
+
+  .proof-label {
+    position: absolute;
+    inset-block-start: 12px;
+    inset-inline-start: 12px;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3px 10px;
+  }
+
+  .proof-empty {
+    color: rgba(241, 239, 225, 0.32);
+    font-size: 13px;
+    text-align: center;
+    padding-inline: 20px;
+  }
+
+  .section--contact {
+    border-block-start: 1px solid var(--line);
+    justify-items: start;
+  }
+
+  .section--contact .btn {
+    justify-self: stretch;
+    max-width: 360px;
+  }
+
+  .footer {
+    position: relative;
+    z-index: 2;
+    background: var(--bg);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    justify-content: space-between;
+    padding: 28px var(--pad) max(28px, env(safe-area-inset-bottom));
+    border-block-start: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  /* ---------- wider screens ---------- */
+  /* With the scene skipped there is nothing to scroll through, so the hero is one
+     screen and the hint goes away. */
+  :global(html.no-scene) .hero {
+    height: 100svh;
+  }
+
+  :global(html.no-scene) .hint {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero {
+      height: 100svh;
+    }
+
+    .hint {
+      display: none;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .hero {
+      height: 320svh;
+    }
+
+    .scrim {
+      display: none;
+    }
+
+    /* On a desktop the cube reaches the bottom edge, so the hint moves under the
+       copy column instead of sitting on the cube's lit face. */
+    .hint {
+      justify-self: start;
+    }
+
+    .cells {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .proof {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .actions .btn {
+      width: auto;
+    }
+  }
+</style>

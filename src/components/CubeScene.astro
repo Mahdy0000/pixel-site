@@ -1,0 +1,108 @@
+---
+// The Pixel hero scene, from cube-1a5690af.html, mounted as one island.
+//
+// The poster is the first paint on every device: it is the largest thing on the
+// screen from the first frame, it is fetched at high priority, and the canvas only
+// takes over once the scene has drawn a real frame. Both are fixed and full-bleed
+// with explicit dimensions, so the handover cannot shift the page.
+//
+// Two frames, one per aspect, each in AVIF with a WebP fallback, so a device
+// downloads exactly one image, at the aspect its viewport needs.
+import portraitAvif from '../assets/cube-poster-portrait.avif';
+import wideAvif from '../assets/cube-poster-wide.avif';
+import portraitWebp from '../assets/cube-poster-portrait.webp';
+import wideWebp from '../assets/cube-poster-wide.webp';
+---
+
+<picture>
+  <source type="image/avif" media="(min-width: 768px)" srcset={wideAvif.src} />
+  <source type="image/avif" srcset={portraitAvif.src} />
+  <source type="image/webp" media="(min-width: 768px)" srcset={wideWebp.src} />
+  <img
+    id="poster"
+    src={portraitWebp.src}
+    alt="مكعب كريمي متقطّع لقطع بازل، خطوط القطع بتنوّر دافي."
+    width="780"
+    height="1800"
+    loading="eager"
+    fetchpriority="high"
+    decoding="async"
+  />
+</picture>
+
+<div class="stage" id="cube-stage"><canvas id="gl"></canvas></div>
+
+<script>
+  const root = document.documentElement;
+  const canvas = document.getElementById('gl');
+
+  // A lost context would leave an empty box where the hero is: put the poster back
+  // and leave the canvas hidden.
+  canvas?.addEventListener('webglcontextlost', (event) => {
+    event.preventDefault();
+    root.classList.remove('scene-painted');
+  });
+
+  // Reduced motion: the poster is the whole hero. The scene is not fetched at all,
+  // so there is no context, no render loop and no JavaScript beyond this check.
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Probe for WebGL before the scene is fetched: if this device cannot run it, the
+  // hero collapses to one screen straight away instead of leaving the visitor to
+  // scroll through empty space behind a still picture.
+  const probe = document.createElement('canvas');
+  const gl = probe.getContext('webgl2') || probe.getContext('webgl');
+  gl?.getExtension('WEBGL_lose_context')?.loseContext();
+
+  if (!reduceMotion && !gl) {
+    root.classList.add('no-scene');
+  }
+
+  if (!reduceMotion) {
+    import('../scenes/cube.js');
+
+    // If the scene never finishes setting up (old GPU, WebGL blocked, shader
+    // error), the poster is already on screen and simply stays there.
+    setTimeout(() => {
+      if (!root.classList.contains('scene-painted')) {
+        if (canvas) canvas.style.display = 'none';
+      }
+    }, 2500);
+  }
+</script>
+
+<style>
+  .stage {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  #gl {
+    display: block;
+    width: 100%;
+    height: 100%;
+    visibility: hidden;
+  }
+
+  :global(html.scene-painted) #gl {
+    visibility: visible;
+  }
+
+  :global(html.scene-painted) #poster {
+    visibility: hidden;
+  }
+
+  #poster {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    pointer-events: none;
+    background: #000;
+  }
+</style>
